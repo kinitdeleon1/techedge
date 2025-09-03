@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TechEdge Full Flow</title>
+<style>
+  /* Landing Page */
+  
+  body {
+  font-family: Arial, sans-serif;
+  background-color: #f7f7f7;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; 
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+#landing-page header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 20px 0 0 0;
+  margin-bottom: 0; 
+}
+
+#landing-page main {
+  flex-grow: 1; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  padding: 20px 0;
+}
+
+  .logo-placeholder {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    font-size: 24px;
+    color: #375a7f;
+  }
+  .logo-placeholder img {
+    width: 60px;
+    height: 60px;
+    margin-right: 10px;
+    background-color: #ddd;
+    object-fit: contain;
+  }
+  main {
+    display: flex;
+    align-items: center;
+  }
+  .logo-image {
+    width: 280px;
+    height: 230px;
+    background-color: #d9e7f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 50px;
+    border-radius: 4px;
+  }
+  .logo-image img {
+    max-width: 100%;
+    max-height: 100%;
+  }
+  .text-section {
+    max-width: 300px;
+    color: #555;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .get-started-btn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    font-weight: bold;
+    background-color: #fff;
+    border: 1.5px solid #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .get-started-btn:hover {
+    background-color: #e6e6e6;
+  }
+
+  /* === Authentication Styles === */
+  #auth-container {
+    font-family: 'Arial', sans-serif;
+    background-color: #f1f2f3;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+    padding: 40px 20px;
+    box-sizing: border-box;
+  }
+  .left-section {
+    text-align: center;
+    color: #666666;
+  }
+  .logo {
+    width: 200px;
+    height: auto;
+  }
+  .individual-edition {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-top: 15px;
+    color: #666666;
+  }
+  .subtitle {
+    font-size: 1rem;
+    color: #7a7a7a;
+    margin-top: 5px;
+  }
+  .login-box, .register-box {
+    background-color: white;
+    padding: 24px 30px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    border-radius: 4px;
+    width: 260px;
+    box-sizing: border-box;
+  }
+  .login-title, .register-box h2 {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 1.25rem;
+    margin-bottom: 15px;
+  }
+  .input-field {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border: none;
+    background-color: #cacaca;
+    font-size: 0.95rem;
+    outline: none;
+    box-sizing: border-box;
+  }
+  .register-box .input-field:focus {
+    background-color: #e9e9e9;
+    outline: 2px solid #2a74a8;
+  }
+  .forgot-password {
+    font-size: 0.8rem;
+    color: #2a5d88;
+    text-align: right;
+    margin-top: -10px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .sign-in-btn, .sign-up-btn {
+    background-color: #2a74a8;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    width: 100%;
+    padding: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .sign-up-btn:hover {
+    background-color: #235a7a;
+  }
+  .signup-container, .already-account {
+    margin-top: 12px;
+    background: white;
+    width: 100%;
+    max-width: 260px;
+    padding: 10px 15px;
+    text-align: center;
+    font-size: 0.9rem;
+    border-radius: 2px;
+  }
+  .signup-container a, .already-account a {
+    color: #2a74a8;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .signup-container a:hover, .already-account a:hover {
+    text-decoration: underline;
+  }
+
+  /* === Lobby styles === */
+  #lobby-page body, #lobby-page html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+  }
+  #lobby-page nav {
+    background-color: #000;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px;
+    font-weight: bold;
+    position: relative;
+  }
+  #lobby-page nav .logo {
+    font-weight: 900;
+  }
+  #lobby-page nav ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+  }
+  #lobby-page nav ul li {
+    margin-left: 25px;
+    font-weight: normal;
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+  }
+  #lobby-page nav ul li:hover {
+    text-decoration: underline;
+  }
+  #lobby-page nav ul li.dropdown::after {
+    content: "▼";
+    margin-left: 5px;
+    font-size: 0.6em;
+  }
+  
+  /* Dropdown menu styles */
+  #lobby-page nav ul li.dropdown {
+    position: relative;
+  }
+  #lobby-page nav ul li.dropdown .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    color: black;
+    border: 1px solid #8a6dfd;
+    border-radius: 3px;
+    width: 130px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    z-index: 1000;
+    max-height: 150px;
+    overflow-y: auto;
+  }
+  #lobby-page nav ul li.dropdown .dropdown-menu.show {
+    display: block;
+  }
+  #lobby-page nav ul li.dropdown .dropdown-menu div {
+    padding: 8px 12px;
+    font-size: 0.9em;
+    border-bottom: 1px solid #dcdcdc;
+  }
+  #lobby-page nav ul li.dropdown .dropdown-menu div:last-child {
+    border-bottom: none;
+  }
+  #lobby-page nav ul li.dropdown .dropdown-menu div:hover {
+    background-color: #f3f3f3;
+  }
+
+  #lobby-page .container {
+    max-width: 900px;
+    margin: 40px auto;
+    background-color: white;
+    border-radius: 10px;
+    padding: 30px 40px;
+    position: relative;
+  }
+  #lobby-page h1 {
+    font-weight: 900;
+    color: #4a4a4a;
+    margin-bottom: 40px;
+  }
+  #lobby-page .icons-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px 30px;
+  }
+  #lobby-page .icon-card {
+    background-color: #f7f7f7;
+    border-radius: 5px;
+    padding: 20px;
+    text-align: center;
+    box-sizing: border-box;
+    cursor: pointer;
+  }
+  #lobby-page .icon-card img {
+    width: 80px;
+    height: 80px;
+  }
+  #lobby-page .icon-label {
+    margin-top: 12px;
+    font-weight: 700;
+    background-color: #d3d3d3;
+    padding: 5px 0;
+    border-radius: 2px;
+    font-size: 0.9em;
+    color: #555;
+  }
+
+  /* Footer */
+  footer {
+    background-color: #f1f2f3;
+    text-align: center;
+    padding: 20px 10px;
+    font-size: 0.9rem;
+    color: #999999;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+  }
+  footer a {
+    color: #999999;
+    text-decoration: none;
+  }
+  footer a:hover {
+    text-decoration: underline;
+  }
+
+  /* Grade selection container */
+  .grade-selection {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+  }
+  .grade-button {
+    background-color: #ff4c4c;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-weight: 700;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+  }
+  .grade-button:hover {
+    background-color: #e04343;
+  }
+
+  /* Question container */
+  .question-container {
+    margin-top: 30px;
+  }
+  .question-text {
+    font-weight: 700;
+    font-size: 1.2em;
+    margin-bottom: 20px;
+  }
+  .answers-list {
+    list-style: none;
+    padding: 0;
+  }
+  .answers-list li {
+    background-color: #f7f7f7;
+    margin-bottom: 12px;
+    padding: 12px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.3s ease;
+  }
+  .answers-list li:hover {
+    border-color: #ff4c4c;
+  }
+  .answers-list li.correct {
+    background-color: #d4edda;
+    border-color: #28a745;
+    color: #155724;
+    cursor: default;
+  }
+  .answers-list li.incorrect {
+    background-color: #f8d7da;
+    border-color: #dc3545;
+    color: #721c24;
+    cursor: default;
+  }
+
+  /* Score display */
+  .score-display {
+    margin-top: 20px;
+    font-weight: 700;
+    font-size: 1.1em;
+    color: #4a4a4a;
+  }
+
+  /* Back button */
+  .back-button {
+    margin-top: 30px;
+    background-color: #555;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-weight: 700;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+  }
+  .back-button:hover {
+    background-color: #333;
+  }
+  .container {
+    position: relative;
+  }
+
+  /* Popup overlay */
+  .popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0,0,0,0.5);
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+
+  /* Popup content */
+  .popup-content {
+    background-color: white;
+    border-radius: 10px;
+    padding: 30px 40px;
+    max-width: 300px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    position: relative;
+  }
+
+  .popup-content h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-weight: 900;
+    color: #4a4a4a;
+  }
+
+  .grade-choice {
+    background-color: #ff4c4c;
+    color: white;
+    font-weight: 700;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 20px;
+    margin: 10px 0;
+    width: 100%;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+  }
+  .grade-choice:hover {
+    background-color: #e04343;
+  }
+
+  /* Close button */
+  .close-popup {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #999;
+    cursor: pointer;
+  }
+  .close-popup:hover {
+    color: #666;
+  }
+</style>
+</head>
+<body>
+
+<!-- Landing Page -->
+<div id="landing-page">
+  <header>
+    <div class="logo-placeholder">
+      TechEdge
+    </div>
+  </header>
+
+  <main>
+    <div class="logo-image">
+      <img src="logo.png" alt="TechEdge Logo" />
+    </div>
+    <div class="text-section">
+      <p>Join the adventure! Every lesson is a mission, every achievement a victory—are you up for the challenge?</p>
+      <button class="get-started-btn" id="get-started-btn">Get Started</button>
+    </div>
+  </main>
+</div>
+
+<!-- Authentication  -->
+<div id="auth-container" class="container" aria-label="Authentication area" style="display:none;">
+  <div class="left-section" aria-label="Brand logo and tagline">
+    <img 
+      class="logo" 
+      src="logo.png" 
+      alt="TechEdge Individual Edition Logo" 
+    />
+    <div class="individual-edition">Individual Edition</div>
+    <div class="subtitle">For student accounts.</div>
+  </div>
+
+  <!-- Login Section -->
+  <div id="login-section">
+    <form class="login-box" action="#" method="post" aria-label="Log in form">
+      <div class="login-title">Log in</div>
+      <input id="login-username" class="input-field" type="text" placeholder="Username or Email" name="username" required />
+      <input class="input-field" type="password" placeholder="Password" name="password" required />
+      <a href="#" class="forgot-password">Forgot password?</a>
+      <button class="sign-in-btn" type="submit">Sign in</button>
+    </form>
+    <div class="signup-container">
+      Don’t have an account? <a href="#" id="show-signup">Sign up</a>
+    </div>
+  </div>
+
+  <!-- Signup -->
+  <div id="signup-section" style="display:none;">
+    <div class="register-box" aria-label="Register account form">
+      <h2>Register</h2>
+      <form action="#" method="post">
+        <input id="signup-username" class="input-field" type="text" name="username" placeholder="Username" required />
+        <input class="input-field" type="password" name="password" placeholder="Password" required />
+        <input class="input-field" type="password" name="password2" placeholder="Re-enter password" required />
+        <input class="input-field" type="email" name="email" placeholder="Email" required />
+        <button type="submit" class="sign-up-btn">Sign up</button>
+      </form>
+    </div>
+    <div class="already-account">
+      Already have an account? <a href="#" id="show-login">Log in</a>
+    </div>
+  </div>
+</div>
+<!-- Lobby Page -->
+<div id="lobby-page" style="display:none;">
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="logo">TechEdge</div>
+    <ul>
+  <li id="nav-home">Home</li>
+  <li id="nav-lobby">Lobby</li> <!-- Add this id -->
+      <li class="dropdown" id="profile-dropdown">Jerry
+        <div class="dropdown-menu" id="dropdown-menu">
+          <div>Profile</div>
+          <div>Setting</div>
+          <div>Change password</div>
+          <div id="logout-btn">Log out</div>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1>Lobby</h1>
+    
+    <div class="icons-grid">
+      <div class="icon-card" id="lesson-icon">
+        <img src="lesson.png" alt="Lesson icon" />
+        <div class="icon-label">Lesson</div>
+      </div>
+
+      <div class="icon-card" id="play-icon">
+        <img src="play.png" alt="Play icon" />
+        <div class="icon-label">Play</div>
+      </div>
+
+       <div class="icon-card">
+        <img src="leaderboard.png" alt="Leaderboard icon" />
+        <div class="icon-label">Leaderboard</div>
+      </div>
+
+      <div class="icon-card">
+        <img src="achievements.png" alt="Achievements icon" />
+        <div class="icon-label">Achievements</div>
+      </div>
+
+      <div class="icon-card">
+        <img src="profile.png" alt="Profile icon" />
+        <div class="icon-label">Profile</div>
+      </div>
+
+      <div class="icon-card">
+        <img src="shop.png" alt="Shop icon" />
+        <div class="icon-label">Shop</div>
+      </div>
+    </div>
+
+    <!-- Dynamic content area for Play grade selection and quiz -->
+    <div id="dynamic-content"></div>
+  </div>
+</div>
+
+<!-- Lesson Grade Selection Popup -->
+<div class="popup-overlay" id="grade-popup">
+  <div class="popup-content">
+    <div class="close-popup" id="close-popup">&times;</div>
+    <h2>Select Grade</h2>
+    <button class="grade-choice" data-grade="grade11">Grade 11</button>
+    <button class="grade-choice" data-grade="grade12">Grade 12</button>
+  </div>
+</div>
+
+<footer>
+  <a href="#">TechEdge</a>
+  <a href="#">Terms of Service</a>
+  <a href="#">Privacy Policy</a>
+</footer>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+   const getStartedBtn = document.getElementById('get-started-btn');
+  const landingPage = document.getElementById('landing-page');
+  const authContainer = document.getElementById('auth-container');
+  const loginSection = document.getElementById('login-section');
+  const signupSection = document.getElementById('signup-section');
+  const showSignupLink = document.getElementById('show-signup');
+  const showLoginLink = document.getElementById('show-login');
+  const profileDropdown = document.getElementById('profile-dropdown');
+  const dropdownMenu = document.getElementById('dropdown-menu');
+  const logoutBtn = document.getElementById('logout-btn');
+  const loginForm = document.querySelector('#login-section form');
+  const signupForm = document.querySelector('#signup-section form');
+  const lobbyPage = document.getElementById('lobby-page');
+
+  const playIcon = document.getElementById('play-icon');
+  const lessonIcon = document.getElementById('lesson-icon');
+  const dynamicContent = document.getElementById('dynamic-content');
+  const iconsGrid = document.querySelector('.icons-grid');
+  const lobbyTitle = document.querySelector('#lobby-page h1');
+  const gradePopup = document.getElementById('grade-popup');
+  const closePopupBtn = document.getElementById('close-popup');
+
+  let currentGrade = null;
+  let currentQuestionIndex = 0;
+  let score = 0;
+const navLobby = document.getElementById('nav-lobby');
+
+navLobby.addEventListener('click', () => {
+  // Hide other pages
+  document.getElementById('landing-page').style.display = 'none';
+  document.getElementById('auth-container').style.display = 'none';
+
+  // Show lobby page
+  const lobbyPage = document.getElementById('lobby-page');
+  lobbyPage.style.display = 'block';
+
+  // Reset lobby view
+  const iconsGrid = lobbyPage.querySelector('.icons-grid');
+  const dynamicContent = lobbyPage.querySelector('#dynamic-content');
+  const lobbyTitle = lobbyPage.querySelector('h1');
+
+  iconsGrid.style.display = 'grid';       // Show icons grid
+  dynamicContent.innerHTML = '';           // Clear dynamic content
+  lobbyTitle.textContent = 'Lobby';        // Reset title
+
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+
+
+  const questionsData = {
+    "grade11": [
+      {
+        question: "What is the capital of France?",
+        answers: ["Berlin", "Madrid", "Paris", "Rome"],
+        correctIndex: 2
+      },
+      {
+        question: "Which element has the chemical symbol 'O'?",
+        answers: ["Gold", "Oxygen", "Silver", "Iron"],
+        correctIndex: 1
+      }
+    ],
+    "grade12": [
+      {
+        question: "What is the derivative of x²?",
+        answers: ["x", "2x", "x²", "2"],
+        correctIndex: 1
+      },
+      {
+        question: "Who wrote 'Macbeth'?",
+        answers: ["Charles Dickens", "William Shakespeare", "Mark Twain", "Jane Austen"],
+        correctIndex: 1
+      }
+    ]
+  };
+
+  // Play icon click: show inline grade selection
+  playIcon.addEventListener('click', () => {
+    iconsGrid.style.display = 'none';
+    lobbyTitle.textContent = "Play";
+
+    dynamicContent.innerHTML = `
+      <div class="grade-selection">
+        <button class="grade-button" id="grade11-btn">Grade 11</button>
+        <button class="grade-button" id="grade12-btn">Grade 12</button>
+      </div>
+    `;
+
+    document.getElementById('grade11-btn').addEventListener('click', () => startQuiz('grade11'));
+    document.getElementById('grade12-btn').addEventListener('click', () => startQuiz('grade12'));
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Lesson icon click: show popup overlay
+  lessonIcon.addEventListener('click', () => {
+    gradePopup.style.display = 'flex';
+  });
+
+  // Close popup
+  closePopupBtn.addEventListener('click', () => {
+    gradePopup.style.display = 'none';
+  });
+
+  // Close popup if clicking outside popup content
+  gradePopup.addEventListener('click', e => {
+    if (e.target === gradePopup) {
+      gradePopup.style.display = 'none';
+    }
+  });
+
+  // Handle grade choice buttons in popup
+  const popupGradeButtons = gradePopup.querySelectorAll('.grade-choice');
+  popupGradeButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const grade = button.getAttribute('data-grade');
+      alert(`You selected Grade ${grade === 'grade11' ? '11' : '12'} lessons.`);
+      gradePopup.style.display = 'none';
+      // You can add lesson content display logic here if needed
+    });
+  });
+
+  // Quiz functions (same as before)
+  function startQuiz(grade) {
+    currentGrade = grade;
+    currentQuestionIndex = 0;
+    score = 0;
+    showQuestion();
+  }
+
+  function showQuestion() {
+    const questionObj = questionsData[currentGrade][currentQuestionIndex];
+    if (!questionObj) {
+      showScore();
+      return;
+    }
+
+    dynamicContent.innerHTML = `
+      <div class="question-container">
+        <div class="question-text">${questionObj.question}</div>
+        <ul class="answers-list">
+          ${questionObj.answers.map((answer, index) => `<li data-index="${index}">${answer}</li>`).join('')}
+        </ul>
+        <div class="score-display">Score: ${score}</div>
+        <button class="back-button" id="back-to-grades">Back to Grades</button>
+      </div>
+    `;
+
+    const answersList = dynamicContent.querySelectorAll('.answers-list li');
+    answersList.forEach(li => {
+      li.addEventListener('click', () => {
+        if (li.classList.contains('correct') || li.classList.contains('incorrect')) return;
+
+        const selectedIndex = parseInt(li.getAttribute('data-index'));
+        const correctIndex = questionObj.correctIndex;
+
+        if (selectedIndex === correctIndex) {
+          li.classList.add('correct');
+          score++;
+        } else {
+          li.classList.add('incorrect');
+          answersList[correctIndex].classList.add('correct');
+        }
+
+        answersList.forEach(item => item.style.pointerEvents = 'none');
+
+        const scoreDisplay = dynamicContent.querySelector('.score-display');
+        scoreDisplay.textContent = `Score: ${score}`;
+
+        setTimeout(() => {
+          currentQuestionIndex++;
+          showQuestion();
+        }, 1500);
+      });
+    });
+
+    document.getElementById('back-to-grades').addEventListener('click', () => {
+      // Show grade selection again inline
+      playIcon.click();
+    });
+  }
+
+  function showScore() {
+    dynamicContent.innerHTML = `
+      <div class="question-container">
+        <div class="question-text">Quiz Completed!</div>
+        <div class="score-display">Your final score is: ${score} / ${questionsData[currentGrade].length}</div>
+        <button class="back-button" id="back-to-lobby">Back to Lobby</button>
+      </div>
+    `;
+
+    document.getElementById('back-to-lobby').addEventListener('click', () => {
+      dynamicContent.innerHTML = '';
+      iconsGrid.style.display = 'grid';
+      lobbyTitle.textContent = "Lobby";
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // Show auth container on 'Get Started' button click
+  getStartedBtn.addEventListener('click', () => {
+    landingPage.style.display = 'none';
+    authContainer.style.display = 'flex';
+    loginSection.style.display = 'block';
+    signupSection.style.display = 'none';
+  });
+
+  // Toggle between login and signup forms
+  showSignupLink.addEventListener('click', e => {
+    e.preventDefault();
+    loginSection.style.display = 'none';
+    signupSection.style.display = 'block';
+  });
+  showLoginLink.addEventListener('click', e => {
+    e.preventDefault();
+    signupSection.style.display = 'none';
+    loginSection.style.display = 'block';
+  });
+
+  // On login form submit
+  loginForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const enteredUser  = document.getElementById('login-username').value.trim();
+    if (enteredUser ) {
+      profileDropdown.childNodes[0].nodeValue = enteredUser  + " ";
+    }
+    authContainer.style.display = 'none';
+    lobbyPage.style.display = 'block';
+  });
+
+  // On signup form submit
+  signupForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const enteredUser  = document.getElementById('signup-username').value.trim();
+    if (enteredUser ) {
+      profileDropdown.childNodes[0].nodeValue = enteredUser  + " ";
+    }
+    authContainer.style.display = 'none';
+    lobbyPage.style.display = 'block';
+  });
+
+  // Dropdown toggle logic
+  profileDropdown.addEventListener('click', e => {
+    e.stopPropagation();
+    dropdownMenu.classList.toggle('show');
+  });
+
+  // Close dropdown if clicked outside
+  window.addEventListener('click', () => {
+    if (dropdownMenu.classList.contains('show')) {
+      dropdownMenu.classList.remove('show');
+    }
+  });
+
+  // Close dropdown on resize or scroll
+  window.addEventListener('resize', () => dropdownMenu.classList.remove('show'));
+  window.addEventListener('scroll', () => dropdownMenu.classList.remove('show'));
+
+  // Logout button
+  logoutBtn.addEventListener('click', () => {
+    lobbyPage.style.display = 'none';
+    authContainer.style.display = 'flex';
+    loginSection.style.display = 'block';
+    signupSection.style.display = 'none';
+    dropdownMenu.classList.remove('show');
+  });
+ // Attach click event to Play icon
+  playIcon.addEventListener('click', () => {
+    showGradeSelection();
+  });
+
+});
+</script>
+
+</body>
+</html>
